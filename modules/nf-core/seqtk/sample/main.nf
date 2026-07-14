@@ -11,7 +11,7 @@ process SEQTK_SAMPLE {
     tuple val(meta), path(reads), val(sample_size)
 
     output:
-    tuple val(meta), path("*.fastq.gz"), emit: reads
+    tuple val(meta), path("*.{fastq,fq}.gz"), emit: reads
     tuple val("${task.process}"), val('seqtk'), eval("seqtk 2>&1 | sed -n 's/^Version: //p'"), emit: versions_seqtk, topic: versions
 
     when:
